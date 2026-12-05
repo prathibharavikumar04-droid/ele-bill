@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Calculator</title>
+
+    <!-- Internal CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #243b55;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            width: 50%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .calculate {
+            background: #243b55;
+            color: white;
+        }
+
+        .calculate:hover {
+            background: #141e30;
+        }
+
+        .reset {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .reset:hover {
+            background: #c0392b;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f8ff;
+            border-radius: 10px;
+            border-left: 5px solid #243b55;
+        }
+
+        .result h2 {
+            color: #243b55;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            color: #444;
+        }
+
+        .total {
+            border-top: 2px solid #243b55;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #16a085;
+        }
+
+        .footer {
+            text-align: center;
+            color: #888;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">⚡</div>
+
+        <h1>Electricity Bill Calculator</h1>
+
+        <p class="subtitle">
+            Calculate your monthly electricity bill easily
+        </p>
+
+        <label for="units">Enter Electricity Units Consumed (kWh)</label>
+
+        <input type="number" id="units"
+               placeholder="Enter units consumed"
+               min="0" step="any">
+
+        <p class="error" id="error">
+            Please enter a valid number of units.
+        </p>
+
+        <div class="buttons">
+            <button class="calculate" onclick="calculateBill()">
+                Calculate Bill
+            </button>
+
+            <button class="reset" onclick="resetBill()">
+                Reset
+            </button>
+        </div>
+
+        <div class="result" id="result">
+
+            <h2>Bill Details</h2>
+
+            <div class="bill-row">
+                <span>Units Consumed:</span>
+                <span id="displayUnits">0</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Energy Charges:</span>
+                <span id="energyCharge">₹0</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Fixed Charges:</span>
+                <span id="fixedCharge">₹0</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Additional Charges:</span>
+                <span id="additionalCharge">₹0</span>
+            </div>
+
+            <div class="bill-row total">
+                <span>Total Bill:</span>
+                <span id="totalBill">₹0</span>
+            </div>
+
+        </div>
+
+        <p class="footer">
+            © 2026 Electricity Bill Calculator | All Rights Reserved
+        </p>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        function calculateBill() {
+
+            let units = parseFloat(
+                document.getElementById("units").value
+            );
+
+            let error = document.getElementById("error");
+            let result = document.getElementById("result");
+
+            if (isNaN(units) || units < 0) {
+                error.style.display = "block";
+                result.style.display = "none";
+                return;
+            }
+
+            error.style.display = "none";
+
+            let energy = 0;
+
+            // Slab-wise electricity charges
+            if (units <= 100) {
+                energy = units * 3;
+            }
+            else if (units <= 200) {
+                energy = (100 * 3) +
+                         ((units - 100) * 5);
+            }
+            else if (units <= 300) {
+                energy = (100 * 3) +
+                         (100 * 5) +
+                         ((units - 200) * 7);
+            }
+            else {
+                energy = (100 * 3) +
+                         (100 * 5) +
+                         (100 * 7) +
+                         ((units - 300) * 10);
+            }
+
+            let fixed = 50;
+            let additional = energy * 0.05;
+
+            let total = energy + fixed + additional;
+
+            document.getElementById("displayUnits").innerText =
+                units + " kWh";
+
+            document.getElementById("energyCharge").innerText =
+                "₹" + energy.toFixed(2);
+
+            document.getElementById("fixedCharge").innerText =
+                "₹" + fixed.toFixed(2);
+
+            document.getElementById("additionalCharge").innerText =
+                "₹" + additional.toFixed(2);
+
+            document.getElementById("totalBill").innerText =
+                "₹" + total.toFixed(2);
+
+            result.style.display = "block";
+        }
+
+        function resetBill() {
+
+            document.getElementById("units").value = "";
+
+            document.getElementById("result").style.display = "none";
+
+            document.getElementById("error").style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,186 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillBridge – Youth Skill Development & Internship Finder</title>
-<style>
-:root{--bg:#f2f5f9;--card:#fff;--tx:#10223d;--mu:#5d6b82;--bd:#dde4ee;--pr:#10223d;--ac:#ff9f1c;--ok:#0e9f8e;--bad:#d64545}
-[data-theme=dark]{--bg:#0c1524;--card:#14223a;--tx:#e9eef7;--mu:#9aa9c2;--bd:#25365a;--pr:#ff9f1c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.2}
-a{color:inherit}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-header{background:#10223d;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header b{font:700 22px Georgia,serif}
-nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-nav button,.ghost{background:transparent;border:1px solid #ffffff55;color:#fff;padding:7px 14px;border-radius:99px;cursor:pointer}
-nav button.on{background:var(--ac);border-color:var(--ac);color:#10223d;font-weight:700}
-main{max-width:1100px;margin:auto;padding:22px 16px 60px}
-.hero{background:#10223d;color:#fff;border-radius:18px;padding:30px 28px;margin-bottom:22px}
-.hero h1{font-size:clamp(26px,4vw,38px);max-width:620px}
-.hero p{color:#b9c6dc;margin:8px 0 18px;max-width:560px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid #ffffff44;background:transparent;color:#fff;padding:6px 13px;border-radius:99px;cursor:pointer;font-size:14px}
-.chip.on{background:var(--ac);border-color:var(--ac);color:#10223d;font-weight:700}
-.stats{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap;color:#b9c6dc;font-size:14px}
-.stats b{display:block;font:700 26px Georgia,serif;color:#fff}
-.bar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:16px}
-.bar input,.bar select{padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);width:100%}
-.bar label{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;gap:14px;justify-content:space-between}
-.card h3{font-size:18px}
-.co{color:var(--mu);font-size:14px}
-.ring{--p:0;flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--bd) 0)}
-.ring span{background:var(--card);width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
-.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.meta span,.tag{background:var(--bg);border:1px solid var(--bd);padding:2px 9px;border-radius:99px}
-.tag.hit{background:#0e9f8e22;border-color:var(--ok);color:var(--ok);font-weight:600}
-.row{display:flex;gap:8px;margin-top:auto;align-items:center;flex-wrap:wrap}
-.btn{background:var(--pr);color:#fff;border:0;padding:9px 16px;border-radius:9px;cursor:pointer;text-decoration:none;font-weight:600;font-size:14px}
-[data-theme=dark] .btn{color:#10223d}
-.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--bd)}
-.btn.alt.on{border-color:var(--ac);color:var(--ac)}
-.due{font-size:13px;margin-left:auto;font-weight:600}.due.soon{color:var(--bad)}
-.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:16px}
-.pipe{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.pipe div{flex:1;min-width:90px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px}
-.pipe b{display:block;font:700 24px Georgia,serif}
-.prog{height:9px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0 14px}
-.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
-.step{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--bd);cursor:pointer}
-.step input{accent-color:var(--ok);width:18px;height:18px;margin-top:3px}
-.empty{padding:40px;text-align:center;color:var(--mu)}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#10223d;color:#fff;padding:10px 20px;border-radius:99px;transition:transform .25s}
-#toast.show{transform:translateX(-50%)}
-footer{text-align:center;color:var(--mu);font-size:13px;padding:0 16px 30px}
-@media(max-width:800px){.bar{grid-template-columns:1fr 1fr}.bar input[type=search]{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Calculator</title>
+
+    <!-- Internal CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #243b55;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            width: 50%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .calculate {
+            background: #243b55;
+            color: white;
+        }
+
+        .calculate:hover {
+            background: #141e30;
+        }
+
+        .reset {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .reset:hover {
+            background: #c0392b;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f8ff;
+            border-radius: 10px;
+            border-left: 5px solid #243b55;
+        }
+
+        .result h2 {
+            color: #243b55;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            color: #444;
+        }
+
+        .total {
+            border-top: 2px solid #243b55;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #16a085;
+        }
+
+        .footer {
+            text-align: center;
+            color: #888;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
 </head>
+
 <body>
-<header>
-  <b>SkillBridge</b>
-  <nav aria-label="Sections">
-    <button data-tab="find" class="on">Find internships</button>
-    <button data-tab="saved">My applications</button>
-    <button data-tab="learn">Learning paths</button>
-    <button id="theme" aria-label="Switch light or dark theme">Theme</button>
-  </nav>
-</header>
-<main id="app"></main>
-<footer>Listings are sample data for demonstration. Always verify details on the official application page.</footer>
-<div id="toast" role="status"></div>
 
-<script>
-// title, company, field, mode, location, stipend (₹/month, 0 = unpaid), duration (months), skills, days until deadline, apply link
-const D=[
-["Frontend Developer Intern","Zoho Corp","Web Development","Hybrid","Chennai",15000,3,["HTML","CSS","JavaScript","React"],12,"https://www.zoho.com/careers/"],
-["Web Development Intern","Infosys Springboard","Web Development","Remote","India",0,2,["HTML","CSS","JavaScript"],20,"https://infyspringboard.onwingspan.com/"],
-["Python Developer Intern","TCS iON","Software","Remote","India",8000,3,["Python","Git","SQL"],6,"https://www.tcsion.com/"],
-["Data Analyst Intern","Flipkart","Data & AI","On-site","Bengaluru",25000,6,["Python","SQL","Excel","Statistics"],9,"https://www.flipkartcareers.com/"],
-["Machine Learning Intern","IIT Madras Research Park","Data & AI","Hybrid","Chennai",20000,4,["Python","Machine Learning","Statistics"],15,"https://www.iitmrp.com/"],
-["AI Research Trainee","Microsoft Research India","Data & AI","On-site","Bengaluru",40000,6,["Python","Machine Learning","Deep Learning"],25,"https://www.microsoft.com/en-in/msrindia/"],
-["UI/UX Design Intern","Swiggy","Design","On-site","Bengaluru",22000,3,["Figma","UI Design","Research"],4,"https://careers.swiggy.com/"],
-["Graphic Design Intern","Canva India","Design","Remote","India",12000,2,["Figma","Photoshop","UI Design"],18,"https://www.canva.com/careers/"],
-["Cyber Security Intern","C-DAC","Cybersecurity","On-site","Pune",10000,3,["Networking","Linux","Python"],11,"https://www.cdac.in/"],
-["Ethical Hacking Trainee","CyberPeace Foundation","Cybersecurity","Remote","India",0,2,["Networking","Linux"],30,"https://www.cyberpeace.org/"],
-["Digital Marketing Intern","Nykaa","Marketing","Hybrid","Mumbai",10000,3,["SEO","Content Writing","Excel"],7,"https://www.nykaa.com/careers"],
-["Content Writing Intern","YourStory","Marketing","Remote","India",5000,2,["Content Writing","SEO"],14,"https://yourstory.com/careers"],
-["Android App Intern","Paytm","Software","On-site","Noida",18000,4,["Java","Kotlin","Git"],10,"https://paytm.com/careers"],
-["Cloud Support Intern","Amazon Web Services","Software","Hybrid","Hyderabad",30000,6,["Linux","Networking","Python"],22,"https://www.amazon.jobs/"],
-["Open Source Contributor","Google Summer of Code","Software","Remote","Global",60000,3,["Git","Python","JavaScript"],35,"https://summerofcode.withgoogle.com/"],
-["Social Impact Fellow","Teach For India","Social","On-site","Mumbai",12000,6,["Communication","Research"],5,"https://www.teachforindia.org/"]
-];
-const PATHS={
-"Web Development":{link:"https://www.freecodecamp.org/",steps:["Learn HTML & CSS basics","Build 3 static pages","Learn JavaScript fundamentals","Build an interactive project (to-do, calculator)","Learn Git and publish on GitHub Pages","Pick up React and build a portfolio"]},
-"Data & AI":{link:"https://nptel.ac.in/",steps:["Python basics","Statistics and probability","Data handling with Pandas","SQL queries","Intro to Machine Learning","Complete a Kaggle mini-project"]},
-"Design":{link:"https://www.figma.com/resource-library/",steps:["Learn design principles","Master Figma basics","Redesign an existing app screen","Learn user research methods","Build a 3-project portfolio"]},
-"Cybersecurity":{link:"https://www.cisa.gov/cybersecurity-training-exercises",steps:["Networking fundamentals","Linux command line","Security concepts (CIA triad)","Practice on a legal lab platform","Write up two practice exercises"]}
-};
-const $=s=>document.querySelector(s), save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
- load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const S={tab:"find",q:"",field:"",mode:"",sort:"match",paid:false,skills:new Set(load("sb_skills",[])),saved:load("sb_saved",{}),done:load("sb_done",{})};
-const ALL=[...new Set(D.flatMap(d=>d[7]))].sort(), FIELDS=[...new Set(D.map(d=>d[2]))].sort();
-const STATUS=["Saved","Applied","Interview","Offer","Rejected"];
-const match=d=>S.skills.size?Math.round(100*d[7].filter(s=>S.skills.has(s)).length/d[7].length):0;
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)};
+    <div class="container">
 
-function card(d,i){
-  const m=match(d),st=S.saved[i];
-  return `<article class="card"><div class="top"><div><h3>${d[0]}</h3><div class="co">${d[1]} · ${d[4]}</div></div>
-  ${S.skills.size?`<div class="ring" style="--p:${m}" title="Skill match"><span>${m}%</span></div>`:""}</div>
-  <div class="meta"><span>${d[3]}</span><span>${d[5]?"₹"+d[5].toLocaleString("en-IN")+"/month":"Unpaid / certificate"}</span><span>${d[6]} months</span><span>${d[2]}</span></div>
-  <div class="meta">${d[7].map(s=>`<span class="tag ${S.skills.has(s)?"hit":""}">${s}</span>`).join("")}</div>
-  <div class="row"><a class="btn" href="${d[9]}" target="_blank" rel="noopener">Apply now</a>
-  <button class="btn alt ${st?"on":""}" data-save="${i}">${st?"Saved":"Save"}</button>
-  <span class="due ${d[8]<=7?"soon":""}">${d[8]<=7?"Closes in "+d[8]+" days":d[8]+" days left"}</span></div></article>`;
-}
-function find(){
-  let list=D.map((d,i)=>[d,i]).filter(([d])=>
-    (!S.q||(d[0]+d[1]+d[7].join()).toLowerCase().includes(S.q.toLowerCase()))&&
-    (!S.field||d[2]===S.field)&&(!S.mode||d[3]===S.mode)&&(!S.paid||d[5]>0));
-  list.sort(([a],[b])=>S.sort==="stipend"?b[5]-a[5]:S.sort==="deadline"?a[8]-b[8]:(match(b)-match(a))||(a[8]-b[8]));
-  const paid=D.filter(d=>d[5]).length,soon=D.filter(d=>d[8]<=7).length;
-  return `<section class="hero"><h1>Pick the skills you have. We'll show internships you can win.</h1>
-  <p>Select your skills below and every listing gets a match score. Save the ones you like and track them through to an offer.</p>
-  <div class="chips" role="group" aria-label="Your skills">${ALL.map(s=>`<button class="chip ${S.skills.has(s)?"on":""}" data-skill="${s}" aria-pressed="${S.skills.has(s)}">${s}</button>`).join("")}</div>
-  <div class="stats"><div><b>${D.length}</b>internships</div><div><b>${paid}</b>paid</div><div><b>${soon}</b>closing this week</div><div><b>${S.skills.size}</b>skills selected</div></div></section>
-  <div class="bar"><input type="search" id="q" placeholder="Search role, company or skill" value="${S.q}" aria-label="Search">
-  <select id="field" aria-label="Field"><option value="">All fields</option>${FIELDS.map(f=>`<option ${S.field===f?"selected":""}>${f}</option>`).join("")}</select>
-  <select id="mode" aria-label="Work mode"><option value="">Any mode</option>${["Remote","Hybrid","On-site"].map(f=>`<option ${S.mode===f?"selected":""}>${f}</option>`).join("")}</select>
-  <select id="sort" aria-label="Sort by"><option value="match" ${S.sort==="match"?"selected":""}>Best match</option><option value="stipend" ${S.sort==="stipend"?"selected":""}>Highest stipend</option><option value="deadline" ${S.sort==="deadline"?"selected":""}>Closing soonest</option></select>
-  <label><input type="checkbox" id="paid" ${S.paid?"checked":""} style="width:auto"> Paid only</label></div>
-  <p class="co" style="margin-bottom:12px">${list.length} result${list.length===1?"":"s"}</p>
-  <div class="grid">${list.map(([d,i])=>card(d,i)).join("")||`<div class="empty">No internships match these filters. Clear a filter or remove a skill.</div>`}</div>`;
-}
-function saved(){
-  const ids=Object.keys(S.saved);
-  return `<h2 style="margin-bottom:14px">My applications</h2><div class="pipe">${STATUS.map(s=>`<div><b>${ids.filter(i=>S.saved[i]===s).length}</b>${s}</div>`).join("")}</div>
-  <div class="grid">${ids.map(i=>`<article class="card"><h3>${D[i][0]}</h3><div class="co">${D[i][1]} · ${D[i][4]}</div>
-  <label class="co">Status <select data-status="${i}" style="padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--card)">${STATUS.map(s=>`<option ${S.saved[i]===s?"selected":""}>${s}</option>`).join("")}</select></label>
-  <div class="row"><a class="btn" href="${D[i][9]}" target="_blank" rel="noopener">Open application</a><button class="btn alt" data-save="${i}">Remove</button><span class="due ${D[i][8]<=7?"soon":""}">${D[i][8]} days left</span></div></article>`).join("")||
-  `<div class="empty">Nothing saved yet. Open "Find internships" and press Save on a listing to track it here.</div>`}</div>`;
-}
-function learn(){
-  return `<h2 style="margin-bottom:6px">Learning paths</h2><p class="co" style="margin-bottom:16px">Tick each step as you finish it. Your progress is saved on this device.</p>`+
-  Object.entries(PATHS).map(([f,p])=>{
-    const n=p.steps.filter((_,i)=>S.done[f+i]).length,pc=Math.round(100*n/p.steps.length),open=D.filter(d=>d[2]===f).length;
-    return `<section class="panel"><h3>${f}</h3><div class="co">${n} of ${p.steps.length} steps done · ${open} open internships</div>
-    <div class="prog"><i style="width:${pc}%"></i></div>
-    ${p.steps.map((s,i)=>`<label class="step"><input type="checkbox" data-step="${f+i}" ${S.done[f+i]?"checked":""}><span>${s}</span></label>`).join("")}
-    <div class="row" style="margin-top:12px"><a class="btn" href="${p.link}" target="_blank" rel="noopener">Free learning resource</a>${pc===100?`<span class="due" style="color:var(--ok)">Path complete. Start applying!</span>`:""}</div></section>`}).join("");
-}
-function render(){
-  document.querySelectorAll("nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
-  $("#app").innerHTML=S.tab==="find"?find():S.tab==="saved"?saved():learn();
-  if(S.tab==="find"&&S.focus){const q=$("#q");q.focus();q.setSelectionRange(q.value.length,q.value.length);S.focus=false}
-}
-document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-tab],[data-skill],[data-save],#theme");if(!t)return;
-  if(t.dataset.tab){S.tab=t.dataset.tab}
-  else if(t.id==="theme"){const d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;save("sb_theme",d);return}
-  else if(t.dataset.skill){const s=t.dataset.skill;S.skills.has(s)?S.skills.delete(s):S.skills.add(s);save("sb_skills",[...S.skills])}
-  else if(t.dataset.save){const i=t.dataset.save;if(S.saved[i]){delete S.saved[i];toast("Removed from your list")}else{S.saved[i]="Saved";toast("Saved to My applications")}save("sb_saved",S.saved)}
-  render();
-});
-document.addEventListener("input",e=>{
-  if(e.target.id==="q"){S.q=e.target.value;S.focus=true;render()}
-});
-document.addEventListener("change",e=>{
-  const t=e.target;
-  if(t.id==="field")S.field=t.value;else if(t.id==="mode")S.mode=t.value;else if(t.id==="sort")S.sort=t.value;else if(t.id==="paid")S.paid=t.checked;
-  else if(t.dataset.status){S.saved[t.dataset.status]=t.value;save("sb_saved",S.saved);toast("Status updated to "+t.value)}
-  else if(t.dataset.step){S.done[t.dataset.step]=t.checked;save("sb_done",S.done)}
-  else return;
-  render();
-});
-document.documentElement.dataset.theme=load("sb_theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
-render();
-</script>
+        <div class="icon">⚡</div>
+
+        <h1>Electricity Bill Calculator</h1>
+
+        <p class="subtitle">
+            Calculate your monthly electricity bill easily
+        </p>
+
+        <label for="units">Enter Electricity Units Consumed (kWh)</label>
+
+        <input type="number" id="units"
+               placeholder="Enter units consumed"
+               min="0" step="any">
+
+        <p class="error" id="error">
+            Please enter a valid number of units.
+        </p>
+
+        <div class="buttons">
+            <button class="calculate" onclick="calculateBill()">
+                Calculate Bill
+            </button>
+
+            <button class="reset" onclick="resetBill()">
+                Reset
+            </button>
+        </div>
+
+        <div class="result" id="result">
+
+            <h2>Bill Details</h2>
+
+            <div class="bill-row">
+                <span>Units Consumed:</span>
+                <span id="displayUnits">0</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Energy Charges:</span>
+                <span id="energyCharge">₹0</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Fixed Charges:</span>
+                <span id="fixedCharge">₹0</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Additional Charges:</span>
+                <span id="additionalCharge">₹0</span>
+            </div>
+
+            <div class="bill-row total">
+                <span>Total Bill:</span>
+                <span id="totalBill">₹0</span>
+            </div>
+
+        </div>
+
+        <p class="footer">
+            © 2026 Electricity Bill Calculator | All Rights Reserved
+        </p>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        function calculateBill() {
+
+            let units = parseFloat(
+                document.getElementById("units").value
+            );
+
+            let error = document.getElementById("error");
+            let result = document.getElementById("result");
+
+            if (isNaN(units) || units < 0) {
+                error.style.display = "block";
+                result.style.display = "none";
+                return;
+            }
+
+            error.style.display = "none";
+
+            let energy = 0;
+
+            // Slab-wise electricity charges
+            if (units <= 100) {
+                energy = units * 3;
+            }
+            else if (units <= 200) {
+                energy = (100 * 3) +
+                         ((units - 100) * 5);
+            }
+            else if (units <= 300) {
+                energy = (100 * 3) +
+                         (100 * 5) +
+                         ((units - 200) * 7);
+            }
+            else {
+                energy = (100 * 3) +
+                         (100 * 5) +
+                         (100 * 7) +
+                         ((units - 300) * 10);
+            }
+
+            let fixed = 50;
+            let additional = energy * 0.05;
+
+            let total = energy + fixed + additional;
+
+            document.getElementById("displayUnits").innerText =
+                units + " kWh";
+
+            document.getElementById("energyCharge").innerText =
+                "₹" + energy.toFixed(2);
+
+            document.getElementById("fixedCharge").innerText =
+                "₹" + fixed.toFixed(2);
+
+            document.getElementById("additionalCharge").innerText =
+                "₹" + additional.toFixed(2);
+
+            document.getElementById("totalBill").innerText =
+                "₹" + total.toFixed(2);
+
+            result.style.display = "block";
+        }
+
+        function resetBill() {
+
+            document.getElementById("units").value = "";
+
+            document.getElementById("result").style.display = "none";
+
+            document.getElementById("error").style.display = "none";
+
+        }
+
+    </script>
+
 </body>
 </html>
